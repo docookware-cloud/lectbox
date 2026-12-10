@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lectbox — Tiny Gifts, Gigantic Smiles | Creative Gifts &amp; Toys</title>
+<meta name="description" content="Discover quirky gifts and creative toys at lectbox. Curated with love for the young at heart. Free worldwide shipping over $50 — unbox a little happiness today!">
+<meta name="theme-color" content="#FF6B6B">
+<meta property="og:title" content="lectbox — Tiny Gifts, Gigantic Smiles">
+<meta property="og:description" content="Quirky gifts &amp; creative toys, curated with love for the young at heart.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     lectbox Design Tokens
+     ============================================================ */
+  :root {
+    /* Brand palette — bright, warm, playful */
+    --coral:        #FF6B6B;
+    --coral-dark:   #EE5253;
+    --coral-soft:   #FFE7E4;
+    --yellow:       #FFD93D;
+    --yellow-dark:  #F4C416;
+    --yellow-soft:  #FFF6D9;
+    --mint:         #5FD08A;
+    --mint-dark:    #3EB86B;
+    --mint-soft:    #E3F8EC;
+    --sky:          #4D9BFF;
+    --sky-dark:     #2F7DE6;
+    --sky-soft:     #E3F0FF;
+    --purple:       #A97BFF;
+    --pink:         #FF8FB1;
+
+    /* Neutrals */
+    --ink:          #2B2D42;
+    --ink-soft:     #5A5D75;
+    --muted:        #8B8EA6;
+    --cream:        #FFF9F3;
+    --white:        #FFFFFF;
+    --line:         #F1E7DC;
+
+    /* Typography */
+    --font-display: 'Fredoka', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    --font-body:    'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Radius */
+    --r-sm:   12px;
+    --r-md:   18px;
+    --r-lg:   26px;
+    --r-xl:   36px;
+    --r-full: 999px;
+
+    /* Shadows */
+    --shadow-sm:  0 4px 14px rgba(43, 45, 66, .06);
+    --shadow-md:  0 12px 30px rgba(43, 45, 66, .10);
+    --shadow-lg:  0 22px 55px rgba(43, 45, 66, .14);
+
+    /* Motion */
+    --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+    --ease-out:    cubic-bezier(.22, 1, .36, 1);
+    --t-fast:      180ms;
+    --t-normal:    320ms;
+
+    /* Layout */
+    --section-pad: clamp(4.5rem, 9vw, 7rem);
+    --container:   1200px;
+  }
+
+  /* ============================================================
+     Reset & Base
+     ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.65;
+    font-size: 1rem;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  button, input { font-family: inherit; }
+
+  .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 1.5rem; }
+  .narrow { max-width: 760px; margin: 0 auto; }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; }
+
+  /* ============================================================
+     Buttons — chunky, bouncy, playful
+     ============================================================ */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    padding: .9rem 1.7rem;
+    border: none; border-radius: var(--r-full);
+    font-family: var(--font-display); font-size: 1.02rem; font-weight: 600;
+    cursor: pointer; text-align: center;
+    transition: transform var(--t-fast) var(--ease-spring), box-shadow var(--t-fast) var(--ease-out), background var(--t-fast);
+    will-change: transform;
+  }
+  .btn .arrow { transition: transform var(--t-fast) var(--ease-spring); display: inline-block; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .btn-primary {
+    background: var(--coral); color: #fff;
+    box-shadow: 0 5px 0 var(--coral-dark), 0 12px 22px rgba(238, 82, 82, .32);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--coral-dark), 0 16px 28px rgba(238, 82, 82, .38); }
+  .btn-primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--coral-dark); }
+
+  .btn-yellow {
+    background: var(--yellow); color: var(--ink);
+    box-shadow: 0 5px 0 var(--yellow-dark), 0 12px 22px rgba(244, 196, 22, .30);
+  }
+  .btn-yellow:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--yellow-dark), 0 16px 28px rgba(244, 196, 22, .38); }
+  .btn-yellow:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--yellow-dark); }
+
+  .btn-ghost {
+    background: #fff; color: var(--ink); border: 2.5px solid var(--ink);
+    box-shadow: 0 5px 0 var(--ink);
+  }
+  .btn-ghost:hover { transform: translateY(-2px); }
+  .btn-ghost:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+
+  .btn-lg { padding: 1.05rem 2.1rem; font-size: 1.12rem; }
+
+  /* ============================================================
+     Section headings
+     ============================================================ */
+  .section { padding: var(--section-pad) 0; position: relative; }
+  .section-head { text-align: center; max-width: 680px; margin: 0 auto 3.5rem; }
+  .eyebrow {
+    display: inline-block; font-family: var(--font-display); font-weight: 600;
+    font-size: .92rem; letter-spacing: .04em; color: var(--coral-dark);
+    background: var(--coral-soft); padding: .4rem 1rem; border-radius: var(--r-full);
+    margin-bottom: 1rem;
+  }
+  .section-head h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: .9rem; }
+  .section-head h2 .underline { position: relative; white-space: nowrap; z-index: 0; }
+  .section-head h2 .underline::after {
+    content: ''; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .34em;
+    background: var(--yellow); border-radius: var(--r-full); z-index: -1; transform: rotate(-1deg);
+  }
+  .section-head p { color: var(--ink-soft); font-size: 1.1rem; }
+
+  /* ============================================================
+     Navbar
+     ============================================================ */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 249, 243, .88);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: box-shadow var(--t-normal), border-color var(--t-normal);
+  }
+  .nav.scrolled { box-shadow: var(--shadow-sm); border-color: var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 1rem; }
+  .logo { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; letter-spacing: -.03em; }
+  .logo-mark {
+    width: 38px; height: 38px; display: grid; place-items: center; font-size: 1.2rem;
+    background: var(--coral); border-radius: 12px; transform: rotate(-8deg);
+    box-shadow: 0 4px 0 var(--coral-dark);
+    transition: transform var(--t-fast) var(--ease-spring);
+  }
+  .logo:hover .logo-mark { transform: rotate(8deg) scale(1.08); }
+  .logo span { color: var(--coral); }
+
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a { font-weight: 700; font-size: .98rem; color: var(--ink-soft); transition: color var(--t-fast); }
+  .nav-links a:hover { color: var(--coral); }
+
+  .nav-right { display: flex; align-items: center; gap: .75rem; }
+  .cart {
+    position: relative; width: 44px; height: 44px; border: none; cursor: pointer;
+    background: #fff; border-radius: 50%; font-size: 1.2rem; display: grid; place-items: center;
+    box-shadow: var(--shadow-sm); transition: transform var(--t-fast) var(--ease-spring);
+  }
+  .cart:hover { transform: scale(1.1) rotate(-6deg); }
+  .cart-badge {
+    position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+    background: var(--yellow); color: var(--ink); font-family: var(--font-display); font-weight: 700;
+    font-size: .72rem; border-radius: var(--r-full); display: grid; place-items: center;
+    border: 2px solid var(--cream);
+  }
+  .nav-cta { padding: .65rem 1.4rem; font-size: .95rem; }
+  .menu-toggle {
+    display: none; width: 44px; height: 44px; border: none; background: #fff; cursor: pointer;
+    border-radius: 12px; box-shadow: var(--shadow-sm); place-items: center;
+  }
+  .menu-toggle span { display: block; width: 22px; height: 2.5px; background: var(--ink); margin: 4px auto; border-radius: 2px; transition: .3s; }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero { position: relative; padding: clamp(3rem, 7vw, 6rem) 0 5rem; overflow: hidden; }
+  .hero::before, .hero::after {
+    content: ''; position: absolute; border-radius: 50%; z-index: -1; opacity: .55;
+  }
+  .hero::before { width: 480px; height: 480px; background: var(--yellow-soft); top: -180px; right: -120px; }
+  .hero::after  { width: 340px; height: 340px; background: var(--mint-soft); bottom: -120px; left: -120px; }
+
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3rem; align-items: center; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: #fff; border: 2px solid var(--line); border-radius: var(--r-full);
+    padding: .45rem 1rem; font-size: .9rem; font-weight: 700; color: var(--ink-soft);
+    box-shadow: var(--shadow-sm); margin-bottom: 1.5rem;
+  }
+  .hero-badge .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px var(--mint-soft); }
+
+  .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.04; margin-bottom: 1.4rem; }
+  .hero h1 .pop { position: relative; display: inline-block; color: var(--coral); z-index: 0; }
+  .hero h1 .pop::after {
+    content: ''; position: absolute; left: -3%; right: -3%; bottom: .08em; height: .28em;
+    background: var(--yellow); border-radius: var(--r-full); z-index: -1; transform: rotate(-2deg);
+  }
+  .hero h1 .wave { display: inline-block; animation: waveHand 2.6s ease-in-out infinite; transform-origin: 70% 70%; }
+  .hero p.lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--ink-soft); max-width: 540px; margin-bottom: 2rem; }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+
+  .hero-proof { display: flex; align-items: center; gap: .9rem; }
+  .avatars { display: flex; }
+  .avatars span {
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem;
+    border: 3px solid var(--cream); margin-left: -10px; background: var(--yellow-soft);
+  }
+  .avatars span:first-child { margin-left: 0; background: var(--sky-soft); }
+  .avatars span:last-child  { background: var(--mint-soft); }
+  .hero-proof .txt { font-size: .9rem; color: var(--ink-soft); }
+  .hero-proof .txt b { color: var(--ink); }
+  .stars { color: var(--yellow-dark); letter-spacing: 1px; }
+
+  /* Hero illustration */
+  .hero-art { position: relative; display: grid; place-items: center; }
+  .hero-art svg { width: 100%; height: auto; filter: drop-shadow(0 24px 32px rgba(43,45,66,.10)); }
+  .float-slow { animation: floaty 5s ease-in-out infinite; }
+  .float-fast { animation: floaty 3.8s ease-in-out infinite reverse; }
+  .spin-slow  { animation: spin 14s linear infinite; transform-origin: center; }
+
+  /* Floating sticker chips */
+  .sticker {
+    position: absolute; background: #fff; border-radius: var(--r-md); padding: .55rem .85rem;
+    font-family: var(--font-display); font-weight: 600; font-size: .85rem;
+    box-shadow: var(--shadow-md); display: flex; align-items: center; gap: .4rem;
+  }
+  .sticker.a { top: 8%; left: -2%; transform: rotate(-8deg); animation: floaty 4.5s ease-in-out infinite; }
+  .sticker.b { bottom: 12%; right: -3%; transform: rotate(7deg); animation: floaty 5.2s ease-in-out infinite reverse; }
+  .sticker .em { font-size: 1.1rem; }
+
+  /* ============================================================
+     Marquee strip
+     ============================================================ */
+  .marquee {
+    background: var(--ink); color: #fff; padding: .9rem 0; overflow: hidden;
+    transform: rotate(-1.2deg) scale(1.02); margin: 1rem 0 3rem;
+  }
+  .marquee-track { display: flex; gap: 2.5rem; width: max-content; animation: marquee 24s linear infinite; }
+  .marquee-track span {
+    font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; letter-spacing: .02em;
+    display: inline-flex; align-items: center; gap: 2.5rem; white-space: nowrap;
+  }
+  .marquee-track .star { color: var(--yellow); }
+
+  /* ============================================================
+     Product cards
+     ============================================================ */
+  .shop { background: #fff; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .product {
+    position: relative; background: var(--cream); border-radius: var(--r-lg);
+    padding: 1.2rem; border: 2px solid transparent;
+    transition: transform var(--t-normal) var(--ease-spring), box-shadow var(--t-normal), border-color var(--t-normal);
+  }
+  .product:hover { transform: translateY(-10px) rotate(-.5deg); box-shadow: var(--shadow-lg); border-color: var(--line); }
+  .product-media {
+    height: 190px; border-radius: var(--r-md); display: grid; place-items: center;
+    font-size: 5.2rem; position: relative; overflow: hidden;
+    transition: transform var(--t-normal) var(--ease-spring);
+  }
+  .product:hover .product-media .emoji { transform: scale(1.18) rotate(-8deg); }
+  .product-media .emoji { transition: transform var(--t-normal) var(--ease-spring); line-height: 1; filter: drop-shadow(0 8px 10px rgba(0,0,0,.12)); }
+  .m-coral { background: var(--coral-soft); }
+  .m-mint  { background: var(--mint-soft); }
+  .m-sky   { background: var(--sky-soft); }
+  .m-yellow{ background: var(--yellow-soft); }
+  .m-purple{ background: #F0E8FF; }
+  .m-pink  { background: #FFE7EF; }
+
+  .tag {
+    position: absolute; top: 1.9rem; left: 1.9rem; z-index: 2;
+    font-family: var(--font-display); font-weight: 600; font-size: .72rem; letter-spacing: .03em;
+    padding: .35rem .7rem; border-radius: var(--r-full); color: #fff;
+  }
+  .tag.hot   { background: var(--coral); }
+  .tag.new   { background: var(--sky); }
+  .tag.cool  { background: var(--mint-dark); }
+  .tag.love  { background: var(--purple); }
+
+  .product-body { padding: 1.1rem .4rem .4rem; }
+  .product h3 { font-size: 1.25rem; margin-bottom: .35rem; }
+  .product p { color: var(--ink-soft); font-size: .92rem; margin-bottom: .9rem; min-height: 2.9em; }
+  .product-foot { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--coral-dark); }
+  .price small { font-size: .8rem; color: var(--muted); text-decoration: line-through; margin-left: .4rem; font-weight: 600; }
+  .add-btn {
+    width: 42px; height: 42px; border: none; border-radius: 50%; cursor: pointer;
+    background: var(--ink); color: #fff; font-size: 1.3rem; display: grid; place-items: center;
+    transition: transform var(--t-fast) var(--ease-spring), background var(--t-fast);
+  }
+  .add-btn:hover { background: var(--coral); transform: rotate(90deg) scale(1.1); }
+  .shop-foot { text-align: center; margin-top: 3rem; }
+
+  /* ============================================================
+     Why us — feature tiles
+     ============================================================ */
+  .why { background: var(--yellow-soft); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+  .feature {
+    background: #fff; border-radius: var(--r-lg); padding: 2rem 1.5rem; text-align: center;
+    box-shadow: var(--shadow-sm); transition: transform var(--t-normal) var(--ease-spring), box-shadow var(--t-normal);
+  }
+  .feature:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+  .feature-icon {
+    width: 72px; height: 72px; margin: 0 auto 1.2rem; border-radius: 22px;
+    display: grid; place-items: center; font-size: 2rem; transform: rotate(-6deg);
+    transition: transform var(--t-normal) var(--ease-spring);
+  }
+  .feature:hover .feature-icon { transform: rotate(6deg) scale(1.1); }
+  .feature h3 { font-size: 1.18rem; margin-bottom: .5rem; }
+  .feature p { color: var(--ink-soft); font-size: .92rem; }
+
+  /* ============================================================
+     Gifting moments — bento cards
+     ============================================================ */
+  .moments-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+  .moment {
+    border-radius: var(--r-lg); padding: 2rem 1.6rem; min-height: 230px;
+    display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden;
+    transition: transform var(--t-normal) var(--ease-spring), box-shadow var(--t-normal);
+  }
+  .moment:hover { transform: translateY(-8px) rotate(-.5deg); box-shadow: var(--shadow-md); }
+  .moment .big-em { position: absolute; top: 1rem; right: 1rem; font-size: 4rem; opacity: .9; transform: rotate(12deg); transition: transform var(--t-normal) var(--ease-spring); }
+  .moment:hover .big-em { transform: rotate(-10deg) scale(1.15); }
+  .moment h3 { font-size: 1.4rem; margin-bottom: .35rem; }
+  .moment p { font-size: .92rem; color: var(--ink-soft); }
+  .bg-coral { background: var(--coral-soft); }
+  .bg-sky   { background: var(--sky-soft); }
+  .bg-mint  { background: var(--mint-soft); }
+  .bg-pink  { background: #FFE7EF; }
+
+  /* ============================================================
+     Stats bar
+     ============================================================ */
+  .stats { background: var(--coral); color: #fff; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; }
+  .stat .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; }
+  .stat .label { font-weight: 700; font-size: .95rem; opacity: .92; margin-top: .5rem; }
+  .stat .em { font-size: 1.6rem; }
+
+  /* ============================================================
+     Testimonials
+     ============================================================ */
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+  .review {
+    background: #fff; border: 2px solid var(--line); border-radius: var(--r-lg);
+    padding: 2rem; position: relative;
+    transition: transform var(--t-normal) var(--ease-spring), box-shadow var(--t-normal);
+  }
+  .review:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .review::before { content: '“'; position: absolute; top: -.5rem; left: 1.2rem; font-family: var(--font-display); font-size: 5rem; color: var(--yellow); line-height: 1; }
+  .review .quote { font-size: 1.02rem; color: var(--ink-soft); margin: 1rem 0 1.5rem; position: relative; }
+  .review .who { display: flex; align-items: center; gap: .8rem; }
+  .review .ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: var(--sky-soft); }
+  .review .who b { display: block; font-family: var(--font-display); }
+  .review .who small { color: var(--muted); font-size: .82rem; }
+  .review .rv-stars { color: var(--yellow-dark); letter-spacing: 1px; font-size: 1.05rem; }
+
+  /* ============================================================
+     CTA / Newsletter
+     ============================================================ */
+  .cta-section { position: relative; overflow: hidden; }
+  .cta-box {
+    background: var(--coral); border-radius: var(--r-xl); padding: clamp(3rem, 7vw, 5.5rem) 2rem;
+    text-align: center; position: relative; color: #fff; overflow: hidden;
+  }
+  .cta-box::before, .cta-box::after { content: ''; position: absolute; border-radius: 50%; opacity: .18; }
+  .cta-box::before { width: 300px; height: 300px; background: #fff; top: -120px; left: -80px; }
+  .cta-box::after  { width: 240px; height: 240px; background: var(--yellow); bottom: -100px; right: -60px; }
+  .cta-box > * { position: relative; z-index: 1; }
+  .cta-box .em-top { font-size: 3rem; display: inline-block; animation: waveHand 2.6s ease-in-out infinite; }
+  .cta-box h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin: .5rem 0 1rem; }
+  .cta-box p { font-size: 1.1rem; max-width: 560px; margin: 0 auto 2rem; opacity: .95; }
+
+  .signup { display: flex; gap: .7rem; max-width: 520px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .signup input {
+    flex: 1 1 240px; padding: 1rem 1.3rem; border: none; border-radius: var(--r-full);
+    font-size: 1rem; outline: none; box-shadow: 0 4px 0 rgba(0,0,0,.12);
+  }
+  .signup input:focus { box-shadow: 0 4px 0 rgba(0,0,0,.12), 0 0 0 3px var(--yellow); }
+  .signup .btn { box-shadow: 0 5px 0 var(--yellow-dark), 0 12px 22px rgba(0,0,0,.15); }
+  .signup-note { font-size: .82rem; opacity: .85; margin-top: 1rem; }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  .footer { background: var(--ink); color: #CFD2E0; padding: 4.5rem 0 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.2fr; gap: 2.5rem; margin-bottom: 3rem; }
+  .footer .logo { color: #fff; margin-bottom: 1rem; }
+  .footer-brand p { font-size: .92rem; max-width: 300px; line-height: 1.7; }
+  .socials { display: flex; gap: .6rem; margin-top: 1.3rem; }
+  .socials a {
+    width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.08);
+    display: grid; place-items: center; font-size: 1rem; transition: transform var(--t-fast) var(--ease-spring), background var(--t-fast);
+  }
+  .socials a:hover { transform: translateY(-4px) rotate(-8deg); background: var(--coral); }
+  .footer-col h4 { color: #fff; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: .7rem; }
+  .footer-col a { font-size: .92rem; color: #A9ADBF; transition: color var(--t-fast); }
+  .footer-col a:hover { color: var(--yellow); }
+  .payments { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .payments span {
+    background: rgba(255,255,255,.1); border-radius: 8px; padding: .4rem .6rem; font-size: .72rem; font-weight: 700; color: #fff;
+  }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.8rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    font-size: .85rem; color: #8B8FA6;
+  }
+
+  /* ============================================================
+     Animations
+     ============================================================ */
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes waveHand { 0%, 60%, 100% { transform: rotate(0); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 30% { transform: rotate(14deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Scroll reveal — progressive enhancement (only hides when JS is active) */
+  .js-ready .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-spring); }
+  .js-ready .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 1024px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .moments-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links, .nav-cta { display: none; }
+    .menu-toggle { display: grid; }
+    .nav-links.open {
+      display: flex; flex-direction: column; align-items: stretch; gap: .5rem;
+      position: absolute; top: 76px; left: 0; right: 0; background: var(--cream);
+      padding: 1.2rem 1.5rem 1.5rem; box-shadow: var(--shadow-md); border-top: 1px solid var(--line);
+    }
+    .nav-links.open a { padding: .6rem 0; font-size: 1.05rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-art { order: -1; max-width: 480px; margin: 0 auto; }
+    .hero h1, .hero p.lead { text-align: center; margin-left: auto; margin-right: auto; }
+    .hero-buttons, .hero-proof { justify-content: center; }
+    .sticker.a { left: 0; }
+    .sticker.b { right: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .product-grid, .why-grid, .moments-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .product-media { height: 210px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-brand { grid-column: 1 / -1; }
+    .hero-buttons .btn { flex: 1 1 auto; }
+    .signup { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .js-ready .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ Navbar ============ -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="lectbox home">
+        <span class="logo-mark">🎁</span>lect<span>box</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#shop">Shop Gifts</a></li>
+        <li><a href="#why">Why lectbox</a></li>
+        <li><a href="#moments">Gifting Moments</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="cart" aria-label="Shopping cart">🛒<span class="cart-badge">3</span></button>
+        <a href="#shop" class="btn btn-primary nav-cta">Shop Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ Hero ============ -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-badge"><span class="dot"></span> Free shipping on all orders $50+</div>
+          <h1>Tiny Gifts,<br><span class="pop">Gigantic</span> Smiles <span class="wave">👋</span></h1>
+          <p class="lead">Quirky toys &amp; creative gifts for the young at heart. Hand-picked joy, packed in a box — because happiness should never be boring.</p>
+          <div class="hero-buttons">
+            <a href="#shop" class="btn btn-primary btn-lg">Shop the Drop <span class="arrow">→</span></a>
+            <a href="#why" class="btn btn-ghost btn-lg">Explore Gifts</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true">
+              <span>🧑‍🎤</span><span>👩‍🎨</span><span>🧑‍🚀</span>
+            </div>
+            <div class="txt"><span class="stars">★★★★★</span><br><b>4.9/5</b> from 12,000+ happy humans</div>
+          </div>
+        </div>
+
+        <div class="hero-art reveal">
+          <div class="sticker a"><span class="em">⚡</span> Super fast shipping</div>
+          <div class="sticker b"><span class="em">💝</span> Made with love</div>
+          <svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A colorful stack of gift boxes with balloons and confetti">
+            <defs>
+              <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FF8B8B"/><stop offset="1" stop-color="#FF6B6B"/>
+              </linearGradient>
+              <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6FB0FF"/><stop offset="1" stop-color="#4D9BFF"/>
+              </linearGradient>
+              <linearGradient id="gMint" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#79DBA0"/><stop offset="1" stop-color="#5FD08A"/>
+              </linearGradient>
+            </defs>
+
+            <!-- backdrop -->
+            <circle cx="280" cy="225" r="190" fill="#FFEBD6"/>
+            <circle class="spin-slow" cx="280" cy="225" r="200" fill="none" stroke="#FFD93D" stroke-width="4" stroke-dasharray="6 16" stroke-linecap="round"/>
+            <circle cx="280" cy="225" r="150" fill="#FFF4E9"/>
+
+            <!-- balloons -->
+            <g class="float-slow">
+              <path d="M118 120 C112 210 140 250 138 320" fill="none" stroke="#C9C3B8" stroke-width="2.5"/>
+              <ellipse cx="116" cy="92" rx="34" ry="42" fill="#FF8FB1"/>
+              <path d="M116 134 l-8 12 h16 z" fill="#FF6B6B"/>
+              <ellipse cx="106" cy="80" rx="9" ry="14" fill="#fff" opacity=".35"/>
+            </g>
+            <g class="float-fast">
+              <path d="M452 110 C460 200 428 240 432 310" fill="none" stroke="#C9C3B8" stroke-width="2.5"/>
+              <ellipse cx="454" cy="82" rx="32" ry="40" fill="#A97BFF"/>
+              <path d="M454 122 l-8 12 h16 z" fill="#8B5AE0"/>
+              <ellipse cx="445" cy="70" rx="8" ry="13" fill="#fff" opacity=".35"/>
+            </g>
+
+            <!-- ground shadow -->
+            <ellipse cx="280" cy="398" rx="180" ry="20" fill="#2B2D42" opacity=".10"/>
+
+            <!-- side small boxes -->
+            <g class="float-slow">
+              <rect x="78" y="300" width="100" height="80" rx="10" fill="url(#gSky)"/>
+              <rect x="70" y="288" width="116" height="26" rx="8" fill="#6FB0FF"/>
+              <rect x="122" y="288" width="14" height="92" fill="#FFD93D"/>
+            </g>
+            <g class="float-fast">
+              <rect x="392" y="308" width="92" height="72" rx="10" fill="url(#gMint)"/>
+              <rect x="384" y="296" width="108" height="24" rx="8" fill="#79DBA0"/>
+              <rect x="432" y="296" width="12" height="84" fill="#FF6B6B"/>
+            </g>
+
+            <!-- main box -->
+            <g class="float-slow">
+              <rect x="168" y="222" width="196" height="160" rx="14" fill="url(#gCoral)"/>
+              <rect x="156" y="198" width="220" height="42" rx="12" fill="#FF8B8B"/>
+              <rect x="254" y="198" width="26" height="184" fill="#FFD93D"/>
+              <!-- bow -->
+              <path d="M267 198 C232 166 208 182 234 202 C206 212 228 232 267 202 Z" fill="#FFD93D"/>
+              <path d="M267 198 C302 166 326 182 300 202 C328 212 306 232 267 202 Z" fill="#FFD93D"/>
+              <circle cx="267" cy="200" r="12" fill="#F4C416"/>
+              <!-- sparkle on box -->
+              <path d="M205 300 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#fff" opacity=".85"/>
+            </g>
+
+            <!-- confetti -->
+            <g class="spin-slow">
+              <rect x="200" y="120" width="10" height="16" rx="3" fill="#FFD93D" transform="rotate(20 205 128)"/>
+              <rect x="360" y="150" width="10" height="16" rx="3" fill="#4D9BFF" transform="rotate(-25 365 158)"/>
+              <circle cx="150" cy="220" r="6" fill="#A97BFF"/>
+              <circle cx="420" cy="250" r="6" fill="#FF8FB1"/>
+            </g>
+            <path d="M330 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#FFD93D"/>
+            <path d="M110 260 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="#4D9BFF"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Marquee ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>HAPPY GIFTS <b class="star">✦</b> QUIRKY TOYS <b class="star">✦</b> UNBOX JOY <b class="star">✦</b> MADE WITH LOVE <b class="star">✦</b></span>
+      <span>HAPPY GIFTS <b class="star">✦</b> QUIRKY TOYS <b class="star">✦</b> UNBOX JOY <b class="star">✦</b> MADE WITH LOVE <b class="star">✦</b></span>
+    </div>
+  </div>
+
+  <!-- ============ Shop / Products ============ -->
+  <section class="section shop" id="shop">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">🔥 Trending Now</span>
+        <h2>Gifts They'll <span class="underline">Actually Love</span></h2>
+        <p>No boring stuff here. Just delightful little things that make people go "wait, where did you get this?!"</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product reveal">
+          <span class="tag hot">BESTSELLER</span>
+          <div class="product-media m-coral"><span class="emoji">🌈</span></div>
+          <div class="product-body">
+            <h3>Mood Glow Lamp</h3>
+            <p>Changes color with your every vibe. Instant mood booster, zero effort.</p>
+            <div class="product-foot"><div class="price">$24.00 <small>$32.00</small></div><button class="add-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <span class="tag new">NEW</span>
+          <div class="product-media m-mint"><span class="emoji">🦕</span></div>
+          <div class="product-body">
+            <h3>Dino Egg Surprise</h3>
+            <p>Hatch your own prehistoric bestie in minutes. Roar included.</p>
+            <div class="product-foot"><div class="price">$18.00</div><button class="add-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <span class="tag cool">SQUISHY</span>
+          <div class="product-media m-sky"><span class="emoji">☁️</span></div>
+          <div class="product-body">
+            <h3>Cloud Slime Kit</h3>
+            <p>The fluffiest cloud you'll ever squish. Stress melts away, instantly.</p>
+            <div class="product-foot"><div class="price">$15.00</div><button class="add-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <span class="tag hot">HOT 🔥</span>
+          <div class="product-media m-purple"><span class="emoji">🎤</span></div>
+          <div class="product-body">
+            <h3>Pocket Karaoke Mic</h3>
+            <p>Turn any room into your personal stage. Shower concerts upgraded.</p>
+            <div class="product-foot"><div class="price">$32.00 <small>$45.00</small></div><button class="add-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <span class="tag love">COZY</span>
+          <div class="product-media m-yellow"><span class="emoji">🍄</span></div>
+          <div class="product-body">
+            <h3>Mushroom Night Light</h3>
+            <p>A warm, whimsical glow for late-night dreamers and story lovers.</p>
+            <div class="product-foot"><div class="price">$28.00</div><button class="add-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <span class="tag cool">BRAINY</span>
+          <div class="product-media m-pink"><span class="emoji">🧩</span></div>
+          <div class="product-body">
+            <h3>Brain-Bender Puzzle</h3>
+            <p>Small box, seriously big brain energy. One more try, we promise.</p>
+            <div class="product-foot"><div class="price">$22.00</div><button class="add-btn" aria-label="Add to cart">+</button></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="shop-foot reveal"><a href="#shop" class="btn btn-yellow btn-lg">See All Gifts <span class="arrow">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- ============ Why lectbox ============ -->
+  <section class="section why" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">💛 The lectbox Difference</span>
+        <h2>Good Gifts, <span class="underline">Good Vibes</span></h2>
+        <p>We obsess over the little details so you can focus on the big smile.</p>
+      </div>
+      <div class="why-grid">
+        <div class="feature reveal">
+          <div class="feature-icon" style="background:var(--coral-soft)">💝</div>
+          <h3>Curated with Love</h3>
+          <p>Every item is hand-picked by our team of professional joy-seekers.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon" style="background:var(--sky-soft)">🌍</div>
+          <h3>Fast Worldwide</h3>
+          <p>Free delivery on orders over $50, wherever you're sending smiles.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon" style="background:var(--mint-soft)">😊</div>
+          <h3>Joy Guarantee</h3>
+          <p>Not smiling? Return it within 30 days. No awkward questions.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon" style="background:var(--yellow-soft)">🌱</div>
+          <h3>Planet-Friendly</h3>
+          <p>100% recyclable packaging. All the good vibes, zero guilt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Gifting Moments ============ -->
+  <section class="section" id="moments">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">🎉 Any Occasion</span>
+        <h2>Made For <span class="underline">Every Moment</span></h2>
+        <p>Big days, small surprises, and everything in between — there's a lectbox for it.</p>
+      </div>
+      <div class="moments-grid">
+        <div class="moment bg-coral reveal"><span class="big-em">🎂</span><h3>Birthday Blowouts</h3><p>Make their day one to remember.</p></div>
+        <div class="moment bg-sky reveal"><span class="big-em">🎅</span><h3>Secret Santa</h3><p>Finally, nail the gift exchange.</p></div>
+        <div class="moment bg-mint reveal"><span class="big-em">💛</span><h3>Just Because</h3><p>The best gifts need no reason.</p></div>
+        <div class="moment bg-pink reveal"><span class="big-em">🛍️</span><h3>Treat Yourself</h3><p>Go on, you deserve a little something.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Stats ============ -->
+  <section class="section stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat reveal"><div class="num">50K+</div><div class="label"><span class="em">📦</span> Orders shipped</div></div>
+        <div class="stat reveal"><div class="num">4.9<span style="font-size:.6em">/5</span></div><div class="label"><span class="em">⭐</span> Average rating</div></div>
+        <div class="stat reveal"><div class="num">30</div><div class="label"><span class="em">🌍</span> Countries reached</div></div>
+        <div class="stat reveal"><div class="num">12K+</div><div class="label"><span class="em">💬</span> Five-star reviews</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Reviews ============ -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">💬 Kind Words</span>
+        <h2>People Actually <span class="underline">Love This</span></h2>
+        <p>Don't take our word for it. Here's what our happy humans are saying.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review reveal">
+          <p class="quote">I ordered a Mood Lamp for my sister and she literally squealed. The packaging was adorable too — instant gift-win!</p>
+          <div class="who"><div class="ava">👩</div><div><b>Jamie R.</b><small>Verified buyer · UK</small></div><div class="rv-stars" style="margin-left:auto">★★★★★</div></div>
+        </div>
+        <div class="review reveal">
+          <p class="quote">Finally a gift shop that gets our generation. Everything is so quirky and fun — I've already ordered three more.</p>
+          <div class="who"><div class="ava" style="background:var(--mint-soft)">🧑</div><div><b>Alex M.</b><small>Verified buyer · US</small></div><div class="rv-stars" style="margin-left:auto">★★★★★</div></div>
+        </div>
+        <div class="review reveal">
+          <p class="quote">Shipping was super fast to Australia and the quality is way better than I expected. The Dino Egg was a huge hit!</p>
+          <div class="who"><div class="ava" style="background:var(--yellow-soft)">👩‍🦱</div><div><b>Priya S.</b><small>Verified buyer · AU</small></div><div class="rv-stars" style="margin-left:auto">★★★★★</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA / Newsletter ============ -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-box reveal">
+        <span class="em-top">🎁</span>
+        <h2>Ready to Unwrap Some Joy?</h2>
+        <p>Join 50,000+ happy humans. Sign up and get <b>20% off</b> your first order — because firsts should be special.</p>
+        <form class="signup" id="signupForm">
+          <input type="email" id="emailInput" placeholder="Your email address" aria-label="Email address" required>
+          <button type="submit" class="btn btn-yellow btn-lg">Get My 20% Off <span class="arrow">→</span></button>
+        </form>
+        <div class="signup-note">No spam, just good stuff. Unsubscribe anytime. 💌</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo"><span class="logo-mark">🎁</span>lect<span>box</span></a>
+          <p>Tiny gifts, gigantic smiles. We're here to make the world a little more delightful, one box at a time.</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="TikTok">🎵</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+            <a href="#" aria-label="Facebook">👍</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul><li><a href="#shop">All Gifts</a></li><li><a href="#shop">Best Sellers</a></li><li><a href="#shop">New Arrivals</a></li><li><a href="#shop">Gift Cards</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">FAQs</a></li><li><a href="#">Track Order</a></li><li><a href="#">Contact Us</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Good to Know</h4>
+          <ul><li><a href="#">Our Story</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+          <div class="payments"><span>VISA</span><span>MC</span><span>PAYPAL</span><span>AMEX</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 lectbox. Made with 💛 for the young at heart.</span>
+        <span>🎁 Unbox a little happiness, every day.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Progressive-enhancement scroll reveal
+    document.body.classList.add('js-ready');
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    // Navbar shadow on scroll
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 10); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    var menuToggle = document.getElementById('menuToggle');
+    var navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', function () { navLinks.classList.toggle('open'); });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') navLinks.classList.remove('open');
+    });
+
+    // Newsletter demo — prevents real submit, shows friendly confirmation
+    var form = document.getElementById('signupForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('emailInput');
+      var btn = form.querySelector('button');
+      btn.textContent = 'You’re in! Check your inbox 🎉';
+      input.value = '';
+      btn.style.pointerEvents = 'none';
+    });
+  </script>
+</body>
+</html>
